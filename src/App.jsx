@@ -58,17 +58,8 @@ export default function App() {
             path="/"
             element={
               <HomePage
-                category={category}
-                search={search}
-                itemCount={itemCount}
-                subtotal={subtotal}
-                cart={cart}
-                onCategoryChange={setCategory}
-                onSearchChange={setSearch}
                 onBestSellerSelect={handleBestSellerSelect}
                 onOpenCart={openCart}
-                onAddToCart={addItem}
-                onUpdateQuantity={updateQuantity}
               />
             }
           />

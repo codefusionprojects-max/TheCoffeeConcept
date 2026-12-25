@@ -64,7 +64,7 @@ export default function CartDrawer({ dialogRef, lines, subtotal, onUpdateQuantit
       onClose={() => setCheckout(false)}
       onClick={handleBackdropClick}
       aria-labelledby="drawer-title"
-      className="drawer-animate fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-[500px] bg-paper p-0 text-espresso shadow-2xl backdrop:bg-coffee/65 backdrop:backdrop-blur-[2px]"
+      className="drawer-animate fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-125 bg-paper p-0 text-espresso shadow-2xl backdrop:bg-coffee/65 backdrop:backdrop-blur-[2px]"
     >
       <div className="flex min-h-full flex-col">
         <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-beige bg-paper px-5 py-4 sm:px-7">
@@ -92,7 +92,7 @@ export default function CartDrawer({ dialogRef, lines, subtotal, onUpdateQuantit
           <div className="flex flex-1 flex-col items-center justify-center gap-4 px-7 py-14 text-center">
             <Icon name="bag" size={36} className="text-spice" />
             <h3 className="font-display text-3xl">Your cart is empty</h3>
-            <p className="max-w-[290px] text-sm leading-relaxed text-muted">
+            <p className="max-w-72.5 text-sm leading-relaxed text-muted">
               Pick something from the menu first, or message the café directly.
             </p>
             <Link to="/menu" className={UI_CLASSES.solidButton} onClick={() => dialogRef.current?.close()}>

@@ -1,7 +1,7 @@
 import { useState } from "react"
 import Icon from "@/components/ui/Icon"
 
-export default function Photo({ file, alt, className = "", priority = false }) {
+export default function Photo({ file, alt, className = "", priority = false, loading }) {
   const [failed, setFailed] = useState(false)
 
   return (
@@ -15,8 +15,10 @@ export default function Photo({ file, alt, className = "", priority = false }) {
         <img
           src={`/cafe/${file}`}
           alt={alt}
-          loading={priority ? "eager" : "lazy"}
+          loading={loading ?? (priority ? "eager" : "lazy")}
           fetchPriority={priority ? "high" : "auto"}
+          decoding="async"
+          draggable="false"
           onError={() => setFailed(true)}
           className="absolute inset-0 h-full w-full object-cover [object-position:var(--photo-position,center)]"
         />

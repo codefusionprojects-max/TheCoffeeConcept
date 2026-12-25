@@ -16,8 +16,8 @@ export default function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-30 border-b border-beige/60 bg-paper/95 backdrop-blur-md transition-colors">
-      <div className={`${UI_CLASSES.container} flex min-h-[80px] items-center justify-between gap-4 py-1.5 sm:min-h-[88px]`}>
+    <header className="animate-header-enter sticky top-0 z-30 border-b border-beige/60 bg-paper/95 backdrop-blur-md transition-colors">
+      <div className={`${UI_CLASSES.container} flex min-h-20 items-center justify-between gap-4 py-1.5 sm:min-h-22`}>
         <Brand size="nav" />
 
         <nav aria-label="Main navigation" className="hidden items-center gap-7 text-sm font-semibold lg:flex xl:gap-9">
@@ -27,7 +27,7 @@ export default function Header() {
               to={path}
               end={path === "/"}
               className={({ isActive }) =>
-                `relative inline-flex min-h-11 items-center transition-colors duration-200 after:absolute after:bottom-2.5 after:left-0 after:h-[2px] after:w-full after:origin-left after:bg-spice after:transition-transform after:duration-300 hover:text-spice hover:after:scale-x-100 ${
+                `relative inline-flex min-h-11 items-center transition-colors duration-200 after:absolute after:bottom-2.5 after:left-0 after:h-0.5 after:w-full after:origin-left after:bg-spice after:transition-transform after:duration-300 hover:text-spice hover:after:scale-x-100 ${
                   isActive ? "text-spice after:scale-x-100" : "after:scale-x-0"
                 }`
               }

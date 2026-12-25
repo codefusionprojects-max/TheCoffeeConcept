@@ -16,6 +16,7 @@ function createFeaturedGroup(category, entries) {
     name,
     description,
     photo,
+    price: entries[index][3],
   }))
 }
 
@@ -120,19 +121,19 @@ export const MENU_ITEMS = [
     ["Manchow Soup", "A savoury Manchow-style vegetable soup."],
   ]),
   ...createFeaturedGroup("Tea", [
-    ["Chai & Bun-Maska", "A warm cup of chai with a buttery bun.", "chai.jpg"],
+    ["Chai & Bun-Maska", "A warm cup of chai with a buttery bun.", "chai.jpg", 160],
   ]),
   ...createFeaturedGroup("Cold Coffee", [
-    ["Cold Choco Crunch Coffee", "Cold coffee with a chocolate crunch topping.", "choco.webp"],
-    ["Cold Mochanicco", "A chilled mocha-style coffee.", "mocha.webp"],
-    ["Oreo Cold Coffee", "Cold coffee topped with Oreo.", "oreo.webp"],
+    ["Cold Choco Crunch Coffee", "Cold coffee with a chocolate crunch topping.", "choco.webp", 220],
+    ["Cold Mochanicco", "A chilled mocha-style coffee.", "mocha.webp", 220],
+    ["Oreo Cold Coffee", "Cold coffee topped with Oreo.", "oreo.webp", 220],
   ]),
   ...createFeaturedGroup("Desserts", [
-    ["Sizzling Brownie", "A warm chocolate brownie topped with ice cream.", "brownie.jpg"],
-    ["Chocolate Hazelnut Cheesecake", "Creamy cheesecake with chocolate and hazelnut.", "cake.webp"],
+    ["Sizzling Brownie", "A warm chocolate brownie topped with ice cream.", "brownie.jpg", 249],
+    ["Chocolate Hazelnut Cheesecake", "Creamy cheesecake with chocolate and hazelnut.", "cake.webp", 249],
   ]),
   ...createFeaturedGroup("Pizza", [
-    ["Mushroom Pizza", "A creamy, cheesy mushroom pizza.", "pizza.jpg"],
+    ["Mushroom Pizza", "A creamy, cheesy mushroom pizza.", "pizza.jpg", 299],
   ]),
 ]
 
@@ -160,12 +161,54 @@ export const BEST_SELLERS = [
   },
 ]
 
+export const HERO_SLIDES = [
+  {
+    file: "cafeimgs/Every sip is a little moment of happiness! From rich chocolate crunch to creamy mocha and Oreo .webp",
+    tag: "Coffee moments",
+    title: "Every sip is happiness",
+    alt: "Rich chocolate and creamy cold coffee drinks",
+    position: "[--photo-position:center_70%]",
+  },
+  {
+    file: "cafeimgs/A dessert that knows exactly how to steal the spotlight! 🍫🤎Warm, rich chocolate brownie, topped .jpg",
+    tag: "Café signatures",
+    title: "Chocolate brownie",
+    alt: "Warm chocolate brownie topped with chocolate",
+    position: "[--photo-position:center_45%]",
+  },
+  {
+    file: "cafeimgs/Cheese pulls, creamy bites and mushrooms in every mouthful. 🍕🤎Some cravings don’t need a reason,.jpg",
+    tag: "From the kitchen",
+    title: "Cheese & mushroom pizza",
+    alt: "Cheese and mushroom pizza",
+    position: "[--photo-position:center_55%]",
+  },
+  {
+    file: "cafeimgs/Cold weather, hot chai and bun maska. ☕❤️Tea and bun maska in Pune, best tea places in Pune, bun (1).jpg",
+    tag: "Tea time",
+    title: "Chai & bun-maska",
+    alt: "Hot chai with bun-maska",
+    position: "[--photo-position:center_55%]",
+  },
+]
+
 export const GALLERY_ITEMS = [
-  { file: "coffee-lineup.webp", title: "The cold coffee lineup", position: "", feature: true },
-  { file: "chai-detail.webp", title: "Chai & Bun-Maska", position: "[--photo-position:center_58%]" },
-  { file: "cheesecake-detail.webp", title: "Chocolate Hazelnut Cheesecake", position: "" },
-  { file: "hero.webp", title: "Iced coffee for two", position: "[--photo-position:center_55%]" },
-  { file: "about.webp", title: "A chocolate-topped coffee", position: "[--photo-position:center_60%]" },
+  {
+    file: "cafeimgs/Every sip is a little moment of happiness! From rich chocolate crunch to creamy mocha and Oreo .webp",
+    title: "Cold Coffee Moments",
+    position: "[--photo-position:center_35%]",
+    feature: true,
+  },
+  { file: "cafeimgs/A dessert that knows exactly how to steal the spotlight! 🍫🤎Warm, rich chocolate brownie, topped .jpg", title: "Chocolate Brownie", position: "[--photo-position:center_55%]" },
+  { file: "cafeimgs/Cheese pulls, creamy bites and mushrooms in every mouthful. 🍕🤎Some cravings don’t need a reason,.jpg", title: "Cheese & Mushroom Pizza", position: "" },
+  { file: "cafeimgs/Cold weather, hot chai and bun maska. ☕❤️Tea and bun maska in Pune, best tea places in Pune, bun (1).jpg", title: "Chai & Bun-Maska", position: "[--photo-position:center_55%]" },
+  { file: "cafeimgs/Cold weather, hot chai and bun maska. ☕❤️Tea and bun maska in Pune, best tea places in Pune, bun.jpg", title: "Hot Chai", position: "[--photo-position:center_55%]" },
+  { file: "cafeimgs/Some cravings don’t need convincing. One sip, and TCC has your heart! ☕🤎-Follow @thecoffeeconce.webp", title: "Coffee & Good Company", position: "" },
+  { file: "cafeimgs/Three things that make every moment special — great coffee, irresistible desserts, and conversa (1).webp", title: "Coffee, Desserts & Conversations", position: "" },
+  { file: "cafeimgs/Three things that make every moment special — great coffee, irresistible desserts, and conversa (2).webp", title: "Moments Worth Savouring", position: "" },
+  { file: "cafeimgs/Three things that make every moment special — great coffee, irresistible desserts, and conversa.webp", title: "The Perfect Table", position: "" },
+  { file: "cafeimgs/Two cups, one beautiful vibe! ✨ -Because happiness tastes better when shared. Grab your favouri.webp", title: "Two Cups, One Vibe", position: "" },
+  { file: "cafeimgs/Wake up to rich coffee, delicious bites, and moments worth savouring! ☕🍽️✨-Follow @thecoffeecon.webp", title: "A Delicious Morning", position: "" },
 ]
 
 export const HIGHLIGHT_PILLARS = [

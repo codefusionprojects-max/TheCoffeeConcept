@@ -1,6 +1,6 @@
 # The Coffee Concept
 
-React JS + Vite + Tailwind CSS v4 website for **The Coffee Concept** (Viman Nagar, Pune), featuring dedicated pages (`/`, `/about`, `/menu`, `/gallery`, `/contact`) with a sequential full-showcase Home page, searchable category menu, food & coffee gallery, and WhatsApp order cart.
+React JS + Vite + Tailwind CSS v4 website for **The Coffee Concept** (Viman Nagar, Pune), featuring dedicated pages (`/`, `/about`, `/menu`, `/gallery`, `/contact`) with a sequential full-showcase Home page, an auto-rotating 4-photo hero carousel (2-second interval, pause/arrow/dot controls, hover-to-pause and reduced-motion support), scroll-reveal animations, warm hover interactions, searchable category menu, food & coffee gallery, and WhatsApp order cart.
 
 ## Project Structure
 

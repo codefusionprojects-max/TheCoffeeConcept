@@ -219,9 +219,9 @@ export default function MenuHeroStage({
   return (
     <section
       aria-labelledby="menu-page-heading"
-      className="relative overflow-hidden border-b border-beige/70 bg-gradient-to-b from-paper via-cream/75 to-cream py-10 md:py-14"
+      className="relative overflow-hidden border-b border-beige/70 bg-linear-to-b from-paper via-cream/75 to-cream py-10 md:py-14"
     >
-      <div className="mx-auto grid max-w-[1320px] items-center gap-8 px-6 md:px-12 lg:grid-cols-[1.04fr_0.96fr] lg:gap-12 xl:px-16">
+      <div className="mx-auto grid max-w-330 items-center gap-8 px-6 md:px-12 lg:grid-cols-[1.04fr_0.96fr] lg:gap-12 xl:px-16">
         <div>
           <SectionLabel className="text-spice">From our kitchen &amp; counter</SectionLabel>
 
@@ -290,7 +290,7 @@ export default function MenuHeroStage({
           ref={boardRef}
           onPointerMove={handleBoardPointerMove}
           aria-label="Interactive café table with moveable signature cards and coffee tokens"
-          className="relative h-[320px] overflow-hidden rounded-2xl border border-beige bg-[#f7ecdc] shadow-[inset_0_2px_22px_rgba(50,23,15,0.06)] select-none sm:h-[370px]"
+          className="relative h-80 overflow-hidden rounded-2xl border border-beige bg-[#f7ecdc] shadow-[inset_0_2px_22px_rgba(50,23,15,0.06)] select-none sm:h-92.5"
           style={{
             backgroundImage: `radial-gradient(circle at ${spotlight.x}% ${spotlight.y}%, rgba(183, 122, 69, 0.16), transparent 52%), radial-gradient(rgba(136, 76, 40, 0.14) 1px, transparent 1px)`,
             backgroundSize: "100% 100%, 20px 20px",
@@ -424,13 +424,13 @@ export default function MenuHeroStage({
                 }`}
               >
                 <div
-                  className={`w-[122px] rounded-lg border border-beige/90 bg-paper p-1.5 pb-2.5 transition-all duration-300 sm:w-[144px] sm:p-2 sm:pb-3 ${tiltClass} ${
+                  className={`w-30.5 rounded-lg border border-beige/90 bg-paper p-1.5 pb-2.5 transition-all duration-300 sm:w-36 sm:p-2 sm:pb-3 ${tiltClass} ${
                     isDragging
                       ? "scale-105 rotate-0 shadow-2xl ring-2 ring-caramel/50"
                       : `${floatClass} shadow-[0_12px_26px_-10px_rgba(50,23,15,0.28)] group-hover:scale-105 group-hover:shadow-[0_18px_32px_-12px_rgba(50,23,15,0.34)]`
                   }`}
                 >
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-sm bg-espresso">
+                  <div className="relative aspect-4/3 overflow-hidden rounded-sm bg-espresso">
                     <img
                       src={`/cafe/${file}`}
                       alt=""

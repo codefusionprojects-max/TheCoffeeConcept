@@ -170,11 +170,11 @@ export default function MenuSection({
 
       <div
         id="menu-catalog"
-        className="border-y border-beige/75 bg-cream/95 py-4 backdrop-blur-md md:sticky md:top-[88px] md:z-20"
+        className="border-y border-beige/75 bg-cream/95 py-4 backdrop-blur-md md:sticky md:top-22 md:z-20"
       >
         <div className={UI_CLASSES.container}>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="relative min-w-[240px] flex-1 sm:max-w-md">
+            <div className="relative min-w-60 flex-1 sm:max-w-md">
               <label htmlFor="menu-search" className="sr-only">
                 Search all menu items
               </label>

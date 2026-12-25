@@ -16,6 +16,8 @@ const ICON_PATHS = {
   phone: "M8 4H4c-1 7 9 17 16 16v-4l-5-2-2 2a13 13 0 0 1-5-5l2-2-2-5Z",
   sparkle: "M12 2c0 6 4 10 10 10-6 0-10 4-10 10 0-6-4-10-10-10 6 0 10-4 10-10Z",
   check: "M5 12.5 9.5 17 19 7",
+  pause: "M8 5v14M16 5v14",
+  play: "m8 5 11 7-11 7V5Z",
   chevronLeft: "M15 6 9 12l6 6",
   chevronRight: "M9 6l6 6-6 6",
   refresh: "M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5",
@@ -34,7 +36,7 @@ const ICON_PATHS = {
   pasta: "M4 13h16a8 8 0 0 1-16 0ZM7 13c1-3 3-5 5-5s4 2 5 5M6 19h12",
 }
 
-export default function Icon({ name, size = 20, className }) {
+export default function Icon({ name, size = 20, className, strokeWidth = 1.55 }) {
   return (
     <svg
       aria-hidden="true"
@@ -44,7 +46,7 @@ export default function Icon({ name, size = 20, className }) {
       className={className}
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.55"
+      strokeWidth={strokeWidth}
       strokeLinecap="round"
       strokeLinejoin="round"
     >
