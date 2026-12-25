@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import { Link } from "react-router-dom"
 
 export default function PageLoader({ onComplete }) {
   const [exiting, setExiting] = useState(false)
@@ -23,10 +24,15 @@ export default function PageLoader({ onComplete }) {
       aria-label="Loading The Coffee Concept"
     >
       <div className="page-loader__content">
-        <div className="page-loader__mark">
+        <Link
+          to="/"
+          onClick={onComplete}
+          aria-label="Go to The Coffee Concept home page"
+          className="page-loader__mark"
+        >
           <span className="page-loader__ring" aria-hidden="true" />
           <img src="/cafe/logo.png" alt="" className="page-loader__logo" />
-        </div>
+        </Link>
         <div className="page-loader__wordmark">
           <span>The Coffee</span>
           <strong>Concept.</strong>
