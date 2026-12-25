@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { Navigate, Route, Routes, useLocation } from "react-router-dom"
 import CartDrawer from "@/components/cart/CartDrawer"
 import FloatingCartButton from "@/components/cart/FloatingCartButton"
 import Footer from "@/components/layout/Footer"
 import Header from "@/components/layout/Header"
+import PageLoader from "@/components/ui/PageLoader"
 import useCart from "@/hooks/useCart"
 import AboutPage from "@/pages/AboutPage"
 import ContactPage from "@/pages/ContactPage"
@@ -22,8 +23,10 @@ const PAGE_TITLES = {
 export default function App() {
   const [category, setCategory] = useState("All items")
   const [search, setSearch] = useState("")
+  const [loading, setLoading] = useState(true)
   const drawerRef = useRef(null)
   const { pathname } = useLocation()
+  const handleLoaderComplete = useCallback(() => setLoading(false), [])
 
   const { cart, lines, itemCount, subtotal, announcement, addItem, updateQuantity, clearCart } = useCart()
 
@@ -42,7 +45,9 @@ export default function App() {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <>
+      {loading && <PageLoader onComplete={handleLoaderComplete} />}
+      <div className="flex min-h-dvh flex-col">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-60 focus:bg-cream focus:p-3"
@@ -102,6 +107,7 @@ export default function App() {
         onUpdateQuantity={updateQuantity}
         onClearCart={clearCart}
       />
-    </div>
+      </div>
+    </>
   )
 }

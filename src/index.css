@@ -172,6 +172,118 @@
   }
 }
 
+@keyframes loaderRing {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loaderProgress {
+  0% {
+    transform: scaleX(0);
+  }
+  70% {
+    transform: scaleX(0.82);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(183, 122, 69, 0.12), transparent 29rem),
+    var(--color-paper);
+  transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1), visibility 650ms;
+}
+
+.page-loader--exiting {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.page-loader__content {
+  display: flex;
+  width: min(270px, 70vw);
+  flex-direction: column;
+  align-items: center;
+}
+
+.page-loader__mark {
+  position: relative;
+  display: grid;
+  width: 112px;
+  height: 112px;
+  place-items: center;
+  margin-bottom: 22px;
+}
+
+.page-loader__ring {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(136, 76, 40, 0.22);
+  border-top-color: var(--color-spice);
+  border-radius: 999px;
+  animation: loaderRing 1.8s linear infinite;
+}
+
+.page-loader__ring::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-caramel);
+  transform: translateX(-50%);
+}
+
+.page-loader__logo {
+  width: 82px;
+  height: 82px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 12px rgba(50, 23, 15, 0.12));
+}
+
+.page-loader__wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: 27px;
+  line-height: 0.92;
+  color: var(--color-espresso);
+}
+
+.page-loader__wordmark strong {
+  color: var(--color-spice);
+  font-size: 31px;
+  font-weight: 700;
+}
+
+.page-loader__progress {
+  width: 100%;
+  height: 2px;
+  margin-top: 26px;
+  overflow: hidden;
+  background: rgba(136, 76, 40, 0.16);
+}
+
+.page-loader__progress span {
+  display: block;
+  height: 100%;
+  background: var(--color-spice);
+  transform-origin: left;
+  animation: loaderProgress 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @keyframes heroSheen {
   0%,
   32% {
