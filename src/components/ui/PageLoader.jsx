@@ -20,9 +20,8 @@ export default function PageLoader({ onComplete }) {
   return (
     <div
       className={`page-loader ${exiting ? "page-loader--exiting" : ""}`}
-      role="status"
-      aria-label="Loading The Coffee Concept"
     >
+      <output className="sr-only">Loading The Coffee Concept</output>
       <div className="page-loader__content">
         <Link
           to="/"
