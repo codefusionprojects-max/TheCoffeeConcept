@@ -39,26 +39,39 @@ export default function Header() {
       <nav
         id="mobile-nav"
         aria-label="Mobile navigation"
-        className="fixed inset-x-0 bottom-0 z-40 h-[calc(72px+env(safe-area-inset-bottom))] w-full max-w-full overflow-hidden border-t border-beige/70 bg-paper/98 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_30px_-18px_rgba(50,23,15,0.45)] backdrop-blur-md lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 h-[calc(76px+env(safe-area-inset-bottom))] w-full max-w-full overflow-hidden border-t border-beige/70 bg-paper/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-10px_35px_-20px_rgba(50,23,15,0.65)] backdrop-blur-xl lg:hidden"
       >
-        <div className="grid h-18 w-full max-w-full grid-cols-4">
+        <div className="grid h-19 w-full max-w-full grid-cols-4 px-2">
           {NAV_LINKS.filter(({ path }) => path !== "/").map(({ label, path }) => (
             <NavLink
               key={path}
               to={path}
               className={({ isActive }) =>
-                `relative flex min-w-0 items-center justify-center px-1 py-2 transition-colors ${
-                  isActive ? "text-spice" : "text-muted hover:text-spice"
+                `group relative flex min-w-0 items-center justify-center px-1 py-1.5 outline-offset-[-4px] transition-colors ${
+                  isActive ? "text-spice" : "text-muted"
                 }`
               }
             >
               {({ isActive }) => (
-                <span className="flex min-w-0 flex-col items-center justify-center gap-1">
-                  {isActive && <span className="absolute top-0 h-0.5 w-7 rounded-full bg-spice" />}
-                  <span className={`grid h-8 w-8 place-items-center rounded-full transition-colors ${isActive ? "bg-cream" : ""}`}>
-                    <Icon name={MOBILE_NAV_ICONS[label]} size={19} strokeWidth={1.65} />
+                <span
+                  className={`flex w-full max-w-20 min-w-0 flex-col items-center justify-center rounded-xl px-1 py-1 transition-all duration-200 ${
+                    isActive ? "bg-cream/90" : "group-active:scale-95"
+                  }`}
+                >
+                  {isActive && <span className="absolute top-0 h-0.75 w-8 rounded-full bg-spice" />}
+                  <Icon
+                    name={MOBILE_NAV_ICONS[label]}
+                    size={20}
+                    strokeWidth={isActive ? 2 : 1.55}
+                    className={isActive ? "text-spice" : "text-muted"}
+                  />
+                  <span
+                    className={`mt-1 w-full truncate text-center text-[10px] leading-none ${
+                      isActive ? "font-bold text-spice" : "font-semibold"
+                    }`}
+                  >
+                    {label}
                   </span>
-                  <span className="w-full truncate text-center text-[11px] font-bold leading-none">{label}</span>
                 </span>
               )}
             </NavLink>

@@ -47,7 +47,7 @@ export default function App() {
   return (
     <>
       {loading && <PageLoader onComplete={handleLoaderComplete} />}
-      <div className="flex min-h-dvh flex-col pt-20 pb-[calc(72px+env(safe-area-inset-bottom))] sm:pt-22 lg:pb-0">
+      <div className="flex min-h-dvh flex-col pt-20 pb-[calc(76px+env(safe-area-inset-bottom))] sm:pt-22 lg:pb-0">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-60 focus:bg-cream focus:p-3"
